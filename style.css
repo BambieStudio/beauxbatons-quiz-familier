@@ -1,0 +1,144 @@
+:root{
+  --ink:#27324e;        /* bleu nuit doux, pour le texte */
+  --muted:#7d8fae;      /* texte secondaire */
+  --blue:#8fb0da;       /* bleu clair d'accent */
+  --sky:#e6eff9;        /* aplats très pâles */
+  --mist:#f6f9fd;       /* fond des cartes / réponses */
+  --line:#d9e5f3;       /* filets fins */
+  --white:#ffffff;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh; min-height:100dvh;
+  display:flex; align-items:center; justify-content:center;
+  padding:clamp(12px,3vw,32px);
+  font-family:'Cormorant Garamond',Georgia,serif; font-size:19px; line-height:1.45;
+  color:var(--ink);
+  background:linear-gradient(180deg,var(--white) 0%,var(--mist) 55%,var(--sky) 100%);
+}
+
+/* Plus de cadre : le contenu respire directement sur le fond */
+.card{
+  width:100%; max-width:880px;
+  background:none; border:none; box-shadow:none; backdrop-filter:none;
+  padding:0;
+}
+.screen{display:none;text-align:center;animation:fade .6s ease}
+.screen.active{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ---------- Typo ---------- */
+.crest{
+  font-family:'Cinzel',serif; font-size:.78rem; letter-spacing:.22em; text-transform:uppercase;
+  color:var(--blue); margin-bottom:22px;
+}
+h1{
+  font-family:'Cinzel',serif; font-weight:500; font-size:clamp(1.8rem,5vw,2.8rem);
+  letter-spacing:.04em; line-height:1.15; margin-bottom:18px;
+}
+h2{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:600;line-height:1.2;letter-spacing:.01em}
+.intro{font-style:italic;color:var(--muted);max-width:30em;margin:0 auto 34px}
+
+/* ---------- Choix de la langue ---------- */
+.lang{display:flex;justify-content:center;gap:6px;margin-bottom:26px}
+.lang button{
+  font-family:'Cinzel',serif; font-size:.78rem; letter-spacing:.18em; cursor:pointer;
+  color:var(--muted); background:none; border:none;
+  padding:6px 12px; border-bottom:1px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.lang button:hover{color:var(--ink)}
+.lang button.active{color:var(--ink);border-bottom-color:var(--ink)}
+.lang button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+
+/* ---------- Boutons ---------- */
+.btn{
+  font-family:'Cinzel',serif; font-size:.85rem; letter-spacing:.14em; cursor:pointer;
+  background:var(--ink); color:var(--white); border:1px solid var(--ink);
+  padding:14px 38px; border-radius:999px;
+  transition:background .25s,color .25s,opacity .25s;
+}
+.btn:hover{background:var(--white);color:var(--ink)}
+.btn:focus-visible,.answer:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+#nextBtn{margin-top:26px}
+#nextBtn:disabled{opacity:.3;cursor:not-allowed;background:var(--ink);color:var(--white)}
+
+/* ---------- Progression ---------- */
+.progress{height:2px;background:var(--line);margin-bottom:18px}
+#bar{height:100%;width:0;background:var(--blue);transition:width .5s ease}
+
+/* ---------- Scène : l'image est le héros ---------- */
+.scene{
+  position:relative; overflow:hidden;
+  width:100%; aspect-ratio:16/10; min-height:340px; max-height:68vh;
+  margin:0 0 22px; border-radius:var(--radius); border:none;
+  background:linear-gradient(160deg,var(--sky),var(--mist));
+}
+.scene .preview{
+  position:absolute; inset:0; width:100%; max-width:none; height:100%; margin:0;
+  border:none; border-radius:0; box-shadow:none; background:transparent;
+  display:block;
+}
+.scene .preview img{width:100%;height:100%;object-fit:cover;display:block}
+.preview.pop{animation:pop .5s ease}
+@keyframes pop{from{opacity:.3;transform:scale(1.03)}to{opacity:1;transform:none}}
+
+/* Fondu blanc en bas (allégé) : plus court et plus transparent.
+   Pour l'alléger encore : baisse les valeurs .85 / .45 ou raccourcis le 40% */
+.scene::after{
+  content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(to top,rgba(255,255,255,.85) 0%,rgba(255,255,255,.45) 18%,rgba(255,255,255,0) 40%);
+}
+.scene-text{
+  position:absolute; left:0; right:0; bottom:0; z-index:2;
+  padding:0 clamp(18px,4vw,36px) clamp(16px,3vw,26px); text-align:center;
+  text-shadow:0 1px 12px rgba(255,255,255,.9);  /* garde le texte lisible malgré le fondu léger */
+}
+.counter{font-style:italic;font-size:.95rem;color:var(--muted);margin:0 0 6px}
+.scene-text h2{margin:0}
+
+/* ---------- Réponses ---------- */
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{
+  font-family:inherit; font-size:1.02rem; line-height:1.35; text-align:left; cursor:pointer;
+  color:var(--ink); background:var(--white);
+  border:1px solid var(--line); border-radius:12px; padding:14px 18px;
+  transition:border-color .2s,background .2s;
+}
+.answer:hover{border-color:var(--blue);background:var(--mist)}
+.answer.selected{border-color:var(--ink);background:var(--sky)}
+
+/* ---------- Résultat ---------- */
+.portrait{
+  width:min(100%,460px); aspect-ratio:1; margin:0 auto 26px;
+  border-radius:var(--radius); overflow:hidden; border:none;
+  background:var(--sky); display:flex; align-items:center; justify-content:center;
+  box-shadow:0 18px 50px rgba(39,50,78,.12);
+}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.latin{font-style:italic;color:var(--muted);margin:6px 0 16px}
+.desc{max-width:34em;margin:0 auto 30px}
+.wide{
+  width:100%; aspect-ratio:16/9; margin:0 auto 30px;
+  border-radius:var(--radius); overflow:hidden; background:var(--sky);
+}
+.wide img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- Écran d'accueil : les 4 familiers ---------- */
+.familiars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 auto 34px}
+.familiar{aspect-ratio:3/4;border-radius:14px;overflow:hidden;background:var(--sky)}
+.familiar img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* ---------- Mobile ---------- */
+@media(max-width:640px){
+  body{font-size:17px;align-items:flex-start}
+  .scene{aspect-ratio:4/5;min-height:0;max-height:58vh;border-radius:14px}
+  .answers{grid-template-columns:1fr}
+  .familiars{grid-template-columns:1fr 1fr}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
