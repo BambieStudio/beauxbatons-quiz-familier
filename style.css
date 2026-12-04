@@ -134,11 +134,24 @@ h2{font-size:clamp(1.5rem,3.6vw,2rem);font-weight:600;line-height:1.2;letter-spa
 /* ---------- Mobile ---------- */
 @media(max-width:640px){
   body{font-size:17px;align-items:flex-start}
-  .scene{aspect-ratio:4/5;min-height:0;max-height:58vh;border-radius:14px}
+
+  /* L'image s'affiche en entier, la question passe dessous */
+  .scene{
+    aspect-ratio:auto; min-height:0; max-height:none;
+    display:flex; flex-direction:column;
+    background:none; border-radius:0; overflow:visible;
+  }
+  .scene::after{display:none}
+  .scene .preview{
+    position:static; height:auto; min-height:180px;
+    border-radius:14px; overflow:hidden;
+    background:linear-gradient(160deg,var(--sky),var(--mist));
+  }
+  .scene .preview img{
+    width:100%; height:auto; max-height:55vh; object-fit:contain;
+  }
+  .scene-text{position:static; padding:16px 4px 6px; text-shadow:none}
+
   .answers{grid-template-columns:1fr}
   .familiars{grid-template-columns:1fr 1fr}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *{animation:none!important;transition:none!important}
 }
