@@ -65,7 +65,7 @@ const questions = [
   { q: { en: "Which wand chose you?", fr: "Quelle baguette vous a choisi ?" },
     cover: "https://i.pinimg.com/736x/2c/81/d3/2c81d3fc3e219d652649f8c465ae1a83.jpg", a: [
     [{ en: "Pale willow ,light as a feather", fr: "Saule pâle, léger comme une plume" }, "cat", "https://i.pinimg.com/736x/dc/b2/d7/dcb2d74772c518163ebe7736057c802b.jpg"],
-    [{ en: "Soft cherry wood, with a unicorn-hair core", fr: "Cerisier tendre ✧ au cœur de crin de licorne" }, "fawn", "https://i.pinimg.com/736x/80/e1/c5/80e1c54ccc8c0a6ee4328a0f4c764aaa.jpg"],
+    [{ en: "Soft cherry wood, with a unicorn-hair core", fr: "Cerisier de bois tendre au cœur de crin de licorne" }, "fawn", "https://i.pinimg.com/736x/80/e1/c5/80e1c54ccc8c0a6ee4328a0f4c764aaa.jpg"],
     [{ en: "Polished ice-blue ash, cool to the touch", fr: "Frêne bleu glacé poli, frais au toucher" }, "peacock", "https://i.pinimg.com/736x/fe/ac/28/feac288fcfe2e20b5b560955679c0e40.jpg"],
     [{ en: "Twisty walnut, hiding a secret compartment", fr: "Noyer tortueux, cachant un compartiment secret" }, "owlfox", "https://i.pinimg.com/736x/a7/0a/fc/a70afc20959c03a2a9ae069c28545c00.jpg"]]},
 
