@@ -21,7 +21,7 @@ const animals = {
     name: { en: "Winged White Cat", fr: "Chat blanc ailé" },
     latin: "Felis pennatus nivalis",
     img: "https://i.pinimg.com/736x/37/5a/54/375a54a898602b1247517e548cff91a3.jpg",
-    wide: "https://i.pinimg.com/736x/04/cf/47/04cf470c7d6616ddc1b0aea2c4feb284.jpg",
+    video: "https://github.com/BambieStudio/beauxbatons-quiz-familier/raw/refs/heads/main/assets/chatail%C3%A9_video.mp4",
     desc: {
       en: "This familiar chose you because you are graceful, independent and quietly elegant. You love beauty and comfort, you choose your companions carefully, and when you finally spread your wings, everyone stops to watch.",
       fr: "Ce familier vous a choisit parce-que vous êtes gracieux, indépendant et discrètement élégant. Vous aimez la beauté et le confort, vous choisissez vos compagnons avec soin, et quand vous déployez enfin vos ailes, tout le monde s'arrête pour regarder."
@@ -31,7 +31,7 @@ const animals = {
     name: { en: "Unicorn Fawn", fr: "Faon licorne" },
     latin: "Capreolus monoceros lucidus",
     img: "https://i.pinimg.com/736x/55/6f/a1/556fa1d17beb9365150bf5d33ca4ddb3.jpg",
-    wide: "https://i.pinimg.com/736x/2d/e7/10/2de7107c280068edff70223b06226129.jpg",
+    video: "https://github.com/BambieStudio/beauxbatons-quiz-familier/raw/refs/heads/main/assets/paonlicorne_video.mp4",
     desc: {
       en: "This familiar chose you because you are gentle, pure-hearted and deeply empathetic. You bring calm wherever you go, and your kindness is a quiet kind of magic that heals the people around you.",
       fr: "Ce familier vous a choisit parce-que vous êtes doux, au cœur pur et profondément empathique. Vous apportez le calme partout où vous allez, et votre bonté est une magie discrète qui soigne ceux qui vous entourent."
@@ -41,7 +41,7 @@ const animals = {
     name: { en: "Ice Peacock", fr: "Paon de glace" },
     latin: "Pavo cryophoenix glacialis",
     img: "https://i.pinimg.com/736x/9c/f5/f4/9cf5f44d84cdb850e2e7329412ab7f1e.jpg",
-    wide: "https://i.pinimg.com/736x/bf/0c/cb/bf0ccb7c761ea11f3d2f562c74bbd880.jpg",
+    video: "https://github.com/BambieStudio/beauxbatons-quiz-familier/raw/refs/heads/main/assets/paonblanc_video.mp4",
     desc: {
       en: "This familiar chose you because you are poised, brilliant and unshakeable. Where the phoenix burns, you shine cold and flawless. You value perfection and grace, and nothing rattles you.",
       fr: "Ce familier vous a choisit parce-que vous êtes posé, brillant et inébranlable. Là où le phénix brûle, vous brillez, froid et sans défaut. Vous appréciez la perfection, la grâce, et rien ne vous trouble."
@@ -51,7 +51,7 @@ const animals = {
     name: { en: "Owl-Fox", fr: "Renard-hibou" },
     latin: "Vulpostrix sapiens argentea",
     img: "https://i.pinimg.com/736x/17/c1/b9/17c1b95a2bfc6533ee733b9f4533bf65.jpg",
-    wide: "https://i.pinimg.com/736x/a9/88/05/a98805052ece7ce38c32032dcf97e822.jpg",
+    video: "https://github.com/BambieStudio/beauxbatons-quiz-familier/raw/refs/heads/main/assets/hibourenard_video.mp4",
     desc: {
       en: "This familiar chose you because you are clever, curious and a little mischievous. You see what others miss, you love a good secret, and your sharp mind always finds the hidden path.",
       fr: "Ce familier vous a choisit parce-que vous êtes malin, curieux et un brin espiègle. Vous voyez ce que les autres ne voient pas, vous adorez les petits secrets, et votre esprit vif trouve toujours un chalenge a relever."
@@ -65,7 +65,7 @@ const questions = [
   { q: { en: "Which wand chose you?", fr: "Quelle baguette vous a choisi ?" },
     cover: "https://i.pinimg.com/736x/2c/81/d3/2c81d3fc3e219d652649f8c465ae1a83.jpg", a: [
     [{ en: "Pale willow ,light as a feather", fr: "Saule pâle, léger comme une plume" }, "cat", "https://i.pinimg.com/736x/dc/b2/d7/dcb2d74772c518163ebe7736057c802b.jpg"],
-    [{ en: "Soft cherry wood, with a unicorn-hair core", fr: "Cerisier de bois tendre au cœur de crin de licorne" }, "fawn", "https://i.pinimg.com/736x/80/e1/c5/80e1c54ccc8c0a6ee4328a0f4c764aaa.jpg"],
+    [{ en: "Soft cherry wood, with a unicorn-hair core", fr: "Cerisier tendre ✧ au cœur de crin de licorne" }, "fawn", "https://i.pinimg.com/736x/80/e1/c5/80e1c54ccc8c0a6ee4328a0f4c764aaa.jpg"],
     [{ en: "Polished ice-blue ash, cool to the touch", fr: "Frêne bleu glacé poli, frais au toucher" }, "peacock", "https://i.pinimg.com/736x/fe/ac/28/feac288fcfe2e20b5b560955679c0e40.jpg"],
     [{ en: "Twisty walnut, hiding a secret compartment", fr: "Noyer tortueux, cachant un compartiment secret" }, "owlfox", "https://i.pinimg.com/736x/a7/0a/fc/a70afc20959c03a2a9ae069c28545c00.jpg"]]},
 
@@ -207,14 +207,24 @@ function next(){
   current < questions.length ? render() : showResult();
 }
 
+function setVideo(el, src, poster){
+  el.pause();
+  el.src = src;
+  if (poster) el.poster = poster;
+  el.muted = true;
+  el.loop = true;
+  el.load();
+  el.play().catch(() => {});
+}
+
 function showResult(){
   const max = Math.max(...Object.values(scores));
   const winners = Object.keys(scores).filter(k => scores[k] === max);
   const key = winners[Math.floor(Math.random() * winners.length)]; // égalité : tirage au sort
   const a = animals[key];
 
-  setPicture($("portrait"), a.img, t(a.name));   // image carrée en haut
-  setPicture($("wide"), a.wide, t(a.name));      // image horizontale en bas
+  setPicture($("portrait"), a.img, t(a.name));
+  setVideo($("wide"), a.video, a.img);
   $("animalName").textContent = t(a.name);
   $("latin").textContent = a.latin;
   $("desc").textContent = t(a.desc);
